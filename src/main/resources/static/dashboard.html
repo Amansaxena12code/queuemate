@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>QueueMate Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1d4350, #a43931);
+            color: white;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .card {
+            background: white;
+            color: black;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            background-color: #1d4350;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #16333d;
+        }
+        
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>QueueMate Dashboard</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h3>Welcome, Patient</h3>
+
+            <button onclick="generateToken()">Generate Token</button>
+
+            <div class="status">
+                <p>Your Token: <span id="yourToken">Not Generated</span></p>
+                <p>Current Serving Token: <span id="currentToken">100</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tokenGenerated = false;
+
+        function generateToken() {
+
+            if (tokenGenerated) {
+                alert("You already generated a token!");
+                return;
+            }
+
+            fetch("/generate-token", {
+                    method: "POST"
+                })
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("yourToken").innerText = data;
+                    tokenGenerated = true;
+                    alert("Token Generated Successfully!");
+                });
+        }
+
+        function loadCurrentToken() {
+            fetch("/current-token")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("currentToken").innerText = data;
+                });
+        }
+
+        setInterval(loadCurrentToken, 2000);
+        loadCurrentToken();
+
+        function logout() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>

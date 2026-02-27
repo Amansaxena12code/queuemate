@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>QueueMate Staff Login</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #203a43;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #162c33;
+        }
+        
+        .extra {
+            margin-top: 15px;
+        }
+        
+        .extra a {
+            text-decoration: none;
+            color: #203a43;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>Staff Login</h2>
+
+        <form onsubmit="return loginStaff()">
+            <input type="email" placeholder="Enter Email" required>
+            <input type="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="extra">
+            <p>First time? <a href="staff-register.html">Register Here</a></p>
+        </div>
+    </div>
+
+    <script>
+        function loginStaff() {
+            window.location.href = "staff-dashboard.html";
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>

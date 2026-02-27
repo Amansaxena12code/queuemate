@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Staff</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #0f2027, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .box {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #203a43;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #162c33;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Add New Staff</h2>
+
+        <form onsubmit="return addStaff()">
+            <input type="text" placeholder="Staff Name" required>
+            <input type="email" placeholder="Email" required>
+            <button type="submit">Add Staff</button>
+        </form>
+    </div>
+
+    <script>
+        function addStaff() {
+            alert("New Staff Added Successfully!");
+            window.location.href = "staff-dashboard.html";
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>

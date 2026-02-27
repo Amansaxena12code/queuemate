@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>QueueMate Register</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1d4350, #a43931);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .register-box {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+        }
+        
+        .register-box h2 {
+            margin-bottom: 15px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1d4350;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #16333d;
+        }
+        
+        .extra {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .extra a {
+            text-decoration: none;
+            color: #1d4350;
+        }
+        
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+        <h2>QueueMate Registration</h2>
+
+        <form onsubmit="return validateForm()" method="post" action="/register">
+
+            <input type="text" name="fullname" placeholder="Full Name" required>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="tel" name="mobile" placeholder="Mobile Number" pattern="[0-9]{10}" required>
+
+            <input type="password" id="password" name="password" placeholder="Create Password" required>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <input type="checkbox" onclick="togglePassword()"> Show Password
+
+            <div class="error" id="errorMsg"></div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="extra">
+            <p>Already have an account? <a href="customer-login.html">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            var pass = document.getElementById("password");
+            var confirm = document.getElementById("confirmPassword");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+                confirm.type = "text";
+            } else {
+                pass.type = "password";
+                confirm.type = "password";
+            }
+        }
+
+        function validateForm() {
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+            var error = document.getElementById("errorMsg");
+
+            var strongPassword =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+
+            if (!strongPassword.test(password)) {
+                error.innerHTML =
+                    "Password must contain uppercase, lowercase, number & special character.";
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                error.innerHTML = "Passwords do not match.";
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+
+</body>
+
+</html>

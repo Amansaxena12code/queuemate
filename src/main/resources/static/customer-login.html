@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>QueueMate Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1d4350, #a43931);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+        }
+        
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1d4350;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #16333d;
+        }
+        
+        .extra {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .extra a {
+            text-decoration: none;
+            color: #1d4350;
+        }
+        
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>QueueMate Login</h2>
+
+        <form method="post" action="/login">
+
+            <input type="email" name="email" placeholder="Enter Email" required>
+
+            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+            <input type="checkbox" onclick="togglePassword()"> Show Password
+
+            <div class="error" id="errorMsg"></div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="extra">
+            <p>Don't have an account? <a href="customer-register.html">Register</a></p>
+            <a href="forgot-password.html">Forgot Password?</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            var pass = document.getElementById("password");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

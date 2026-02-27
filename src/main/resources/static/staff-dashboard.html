@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Staff Dashboard</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #1d4350, #a43931);
+            color: white;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .card {
+            background: white;
+            color: black;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #1d4350;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #16333d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Staff Dashboard</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h3>Queue Control Panel</h3>
+
+            <button onclick="window.location.href='add-staff.html'">
+            Add Staff
+        </button>
+
+            <button onclick="callNextToken()">
+            Call Next Token
+        </button>
+
+            <h3>Current Serving Token:
+                <span id="currentToken">100</span>
+            </h3>
+        </div>
+    </div>
+
+    <script>
+        function callNextToken() {
+
+            fetch("/call-next", {
+                    method: "POST"
+                })
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("currentToken").innerText = data;
+                });
+        }
+
+        function loadCurrentToken() {
+            fetch("/current-token")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("currentToken").innerText = data;
+                });
+        }
+
+        setInterval(loadCurrentToken, 2000);
+        loadCurrentToken();
+
+        function logout() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+
+</html>
